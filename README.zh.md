@@ -1,4 +1,4 @@
-# DSH Better Reasoning Effort · Flyibeat 个人版
+# DSH Better Reasoning Effort
 
 ## 首先感谢
 
@@ -7,7 +7,7 @@
 
 [English](README.md) · **中文**
 
-## 个人版用法
+## 快速上手
 
 打开输入框的模型菜单，直接拖动滑块，或用方向键、Home 和 End 调档。模型行同步显示档位；松手后才提交，失败时回到原档位。换模型仍用原生列表和搜索。支持本版菜单标记的宿主在确认切到可调模型后会回到滑块，主动关闭、切换失败或可选档位不足两档时不强行打开。
 
@@ -34,7 +34,7 @@
 
 自动适配知识库内置 **15 家厂商 108 个条目**（DeepSeek、OpenAI、Anthropic Claude、Gemini、Grok、Qwen、GLM、Kimi、Mistral、MiniMax、MiMo、豆包、混元、阶跃、文心——2026-08/09 与 2026-12-26 逐条对照官方文档复核，含视觉变体与无档位控制家族）。完整表格——匹配写法、档位 → 线上取值阶梯、默认档、模态、参考容量——见 **[docs/supported-models.md](docs/supported-models.md)**（由 [`src/knowledge.ts`](src/knowledge.ts) 生成，代码是权威数据源）。未列出的模型不会被自动填充；自动适配仍会为它们给出按路由协议推断的低置信度阶梯（`off` / `low` / `medium` / `high`；连协议都未知时为 `low` / `medium` / `high`），保存前请核对。
 
-## 安装个人版
+## 安装
 
 包名 `dsh-better-reasoning-effort-flyibeat`，与原包分开。保持两款原插件禁用，勿让多个滑块或请求改写器同时运行。用 DSH 插件管理器添加本地构建的 `.tgz`。本 Fork 并非上游 npm 发布版。
 

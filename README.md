@@ -1,4 +1,4 @@
-# DSH Better Reasoning Effort · Flyibeat edition
+# DSH Better Reasoning Effort
 
 ## 首先感谢 · Credits
 
@@ -7,7 +7,7 @@
 
 **English** · [中文](README.zh.md)
 
-## Personal edition
+## Quick start
 
 Open the composer model menu and drag the track, or press the arrow keys, Home or End. The model row follows the preview. Release to submit; a refused selection rolls back. The native model list and search remain available. On supported hosts, a confirmed switch to a model with multiple effort levels returns to the slider without another click. Dismissing the menu, a failed switch or an ineligible model does not reopen it.
 
@@ -34,7 +34,7 @@ The `llm-pi-ai` adapter takes per-model `reasoningEfforts` and `input` declarati
 
 The auto-adapt knowledge base carries **108 curated entries across 15 vendors** (DeepSeek, OpenAI, Anthropic Claude, Gemini, Grok, Qwen, GLM, Kimi, Mistral, MiniMax, MiMo, Doubao, Hunyuan, Step, ERNIE — re-verified against official docs 2026-08/09 and again 2026-12-26, including vision-capable variants and no-effort-control families). The full table — match patterns, level → wire-spelling ladders, defaults, modalities, reference capacities — lives in **[docs/supported-models.md](docs/supported-models.md)** (generated from [`src/knowledge.ts`](src/knowledge.ts), the authoritative source). Unlisted models are left unchanged by automatic fill; Auto-adapt still offers them a low-confidence ladder inferred from the route's protocol (`off` / `low` / `medium` / `high`; `low` / `medium` / `high` when even the protocol is unknown), to be checked before it is saved.
 
-## Install the personal build
+## Install
 
 Install the locally built `.tgz` in the DSH plugin manager. The package id is `dsh-better-reasoning-effort-flyibeat`, distinct from both originals. Keep both originals disabled to avoid multiple menu controls and request hooks. This is not the upstream npm release.
 
