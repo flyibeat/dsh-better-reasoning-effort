@@ -1,5 +1,5 @@
 /**
- * The Models-page footer slot: the boxed composer-slider toggle.
+ * The Models footer and the plugin's own bundle settings share the same preference stores.
  *
  * The Models page ships the sanctioned 'settings.models.footer' extension slot
  * after the provider rows and the add controls, and the plugin's top-level
@@ -11,7 +11,9 @@
  */
 
 import type { Translate } from '@deepseek-ai/dsh-client-ui-slots'
-import { PLUGIN_ID } from '../../constants.js'
+import { createElement } from 'react'
+import type { SliderToggleProps } from '../SliderToggle.js'
+import { PLUGIN_ID, STORE_NS } from '../../constants.js'
 import { SliderToggle } from '../SliderToggle.js'
 import type { ClientContext, SlotRegistrarFace } from '../types.js'
 
@@ -35,4 +37,18 @@ export function registerSliderToggleSlot(ctx: ClientContext, t: Translate): () =
     }, SliderToggle)
   })
   return typeof injected === 'function' ? injected as () => void : () => {}
+}
+
+/** A bundle form belongs only to our own package. Do not register on every plugin or row. */
+export function BundleSliderSettings({ t, view }: SliderToggleProps & { view: 'page' | 'summary' }) {
+  return view === 'page' ? createElement(SliderToggle, { t, gallery: true }) : null
+}
+
+export function registerBundleSettings(ctx: ClientContext): () => void {
+  const { slots } = ctx as unknown as { slots?: SlotRegistrarFace }
+  const name = 'plugins.bundle.config'
+  const dispose = slots?.inject(name, () => slots.register({
+    name, key: PLUGIN_ID, locale: STORE_NS,
+  }, BundleSliderSettings))
+  return typeof dispose === 'function' ? dispose as () => void : () => {}
 }

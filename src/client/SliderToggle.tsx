@@ -19,17 +19,17 @@ export interface SliderToggleProps {
 }
 
 /** One boxed setting row: label copy (upstream .re-setting-row form), live state, and the switch. */
-export function SliderToggle(props: SliderToggleProps): ReactNode {
+export function SliderToggle(props: SliderToggleProps & { gallery?: boolean }): ReactNode {
   const { t } = props
   const enabled = useSyncExternalStore(subscribeSliderEnabled, sliderEnabled)
   const toggle = (): void => { setSliderEnabled(!enabled) }
   return createElement(
     'div',
-    { className: 'bre-slider-setting' },
+    { className: props.gallery ? 'bre-slider-setting bre-gallery-panel' : 'bre-slider-setting' },
     createElement('div', { className: 'bre-slider-setting-row' },
       createElement('div', { className: 'bre-slider-setting-copy' },
         createElement('div', { className: 'bre-slider-setting-title' }, t('sliderToggleTitle')),
-        createElement('div', { className: 'bre-slider-setting-description' }, t('sliderToggleDescription')),
+        createElement('div', { className: 'bre-slider-setting-description' }, t(props.gallery ? (enabled ? 'galleryHint' : 'galleryDisabled') : 'sliderToggleDescription')),
       ),
       createElement('div', { className: 'bre-slider-setting-control' },
         createElement('span', { className: 'bre-slider-setting-state' }, enabled ? t('settingOn') : t('settingOff')),
@@ -43,6 +43,6 @@ export function SliderToggle(props: SliderToggleProps): ReactNode {
         }, createElement('span', { className: 'bre-slider-setting-switch-knob', 'aria-hidden': true })),
       ),
     ),
-    enabled ? createElement(RunnerSettings, { t }) : null,
+    enabled || props.gallery ? createElement(RunnerSettings, { t, gallery: props.gallery }) : null,
   )
 }

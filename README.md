@@ -11,7 +11,7 @@
 
 Open the composer model menu and drag the track, or press the arrow keys, Home or End. The model row follows the preview. Release to submit; a refused selection rolls back. The native model list and search remain available. On supported hosts, a confirmed switch to a model with multiple effort levels returns to the slider without another click. Dismissing the menu, a failed switch or an ineligible model does not reopen it.
 
-In **Settings → Models → Reasoning effort slider**, follow the model, pin a character or choose the plain slider. Pick a default DeepSeek outfit and adjust the size (50%–125%). The local preview never sends a model request. System reduced motion keeps the sprite still. No changes to model capabilities or effort levels are required for the animation.
+Open **Plugins → Animated reasoning slider → Settings**. Pick one of the ten animated portraits above Components to pin a character, choose **Follow model** to restore automatic matching, or choose **Plain slider**. These choices, the default DeepSeek outfit and character size (50%–125%) are shared with **Settings → Models → Reasoning effort slider**. The local preview never sends a model request. System reduced motion keeps the sprite still. No changes to model capabilities or effort levels are required for the animation.
 
 ## Why
 

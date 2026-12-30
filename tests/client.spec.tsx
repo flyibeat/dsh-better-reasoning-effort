@@ -456,6 +456,12 @@ describe('client apply()', () => {
       expect(cardSeat).toBeDefined()
       expect(cardSeat?.['key']).toBe('llm-pi-ai')
 
+      // Only this package's own Settings tab gets the gallery.
+      expect(h.slotCalls.injected).toContain('plugins.bundle.config')
+      const forms = h.slotCalls.registered.filter(entry => entry['name'] === 'plugins.bundle.config')
+      expect(forms).toHaveLength(1)
+      expect(forms[0]).toMatchObject({ key: PLUGIN_ID, locale: PLUGIN_ID })
+
       // …but the per-row editors still mount through the DOM bypass.
       await waitFor(() => document.querySelectorAll('.bre-effort-editor').length === 2)
     } finally {

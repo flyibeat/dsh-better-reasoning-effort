@@ -1,12 +1,13 @@
 import { useState, useSyncExternalStore } from 'react'
 import type { SliderToggleProps } from '../SliderToggle.js'
+import { RunnerGallery } from './RunnerGallery.js'
 import { AnimatedTrack } from './AnimatedTrack.js'
 import {
   parseDeepSeekDefaultRunner, parseRunnerPreference, runnerIds, runnerStore, RUNNER_SIZE,
 } from './runners.js'
 
 /** A local preview, deliberately without any directory or selection callbacks. */
-export function RunnerSettings({ t }: SliderToggleProps) {
+export function RunnerSettings({ t, gallery = false }: SliderToggleProps & { gallery?: boolean }) {
   const mode = useSyncExternalStore(runnerStore.subscribe, runnerStore.getSnapshot)
   const size = useSyncExternalStore(runnerStore.subscribe, runnerStore.getSize)
   const variant = useSyncExternalStore(runnerStore.subscribe, runnerStore.getDeepSeekDefault)
@@ -15,13 +16,14 @@ export function RunnerSettings({ t }: SliderToggleProps) {
   const options = ['auto', ...runnerIds, 'off']
   return (
     <div className="bre-runner-settings">
-      <div className="bre-runner-fields">
-        <label>
+      {gallery && <RunnerGallery t={t} mode={mode} />}
+      {(!gallery || mode !== 'off') && <div className="bre-runner-fields">
+        {!gallery && <label>
           <span>{t('runnerLabel')}</span>
           <select value={mode} onChange={event => runnerStore.set(parseRunnerPreference(event.currentTarget.value))}>
             {options.map(id => <option key={id} value={id}>{t(`settings.runner.${id}`)}</option>)}
           </select>
-        </label>
+        </label>}
         {mode === 'auto' && (
           <label>
             <span>{t('runnerVariant')}</span>
@@ -38,8 +40,12 @@ export function RunnerSettings({ t }: SliderToggleProps) {
               onChange={event => runnerStore.setSize(event.currentTarget.valueAsNumber)} />
           </label>
         )}
-      </div>
+      </div>}
       <div className="bre-runner-demo">
+        {gallery && <div className="bre-gallery-preview" aria-live="polite" aria-atomic="true">
+          <span>{t('runnerPreview')}</span>
+          <strong>{mode === 'auto' ? t('galleryExample', { name: t(`settings.runner.${variant}`) }) : t(`settings.runner.${mode}`)}</strong>
+        </div>}
         <AnimatedTrack model="deepseek" progress={value / 100} peak={value === 100} dragging={dragging}>
           <input type="range" className="bre-effort-input" min={0} max={100} value={value}
             aria-label={t('runnerPreview')} aria-valuetext={`${value}%`}

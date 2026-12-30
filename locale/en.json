@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Animated reasoning slider",
-    "description": "Drag in the composer model menu to select an effort. Customize runners in Settings → Models. Includes the original third-party model autofill and request compatibility features. Do not enable alongside the two originals."
+    "description": "Drag in the model menu to select an effort. Preview and select characters in the Settings tab below or in Settings → Models. Retains third-party model autofill and request compatibility. Keep both originals disabled."
   }
 }

@@ -1,6 +1,6 @@
 {
   "name": "dsh-better-reasoning-effort-flyibeat",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Drag in the composer model menu to select an effort. Customize runners in Settings → Models. Includes the original third-party model autofill and request compatibility features. Do not enable alongside the two originals.",
   "license": "MIT",
   "repository": {

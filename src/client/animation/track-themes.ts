@@ -83,6 +83,7 @@ const trackThemes = {
 } satisfies Record<RunnerFamily, TrackTheme>
 
 export const trackThemeCSS = Object.entries<TrackTheme>(trackThemes).map(([family, theme]) => `
+.bre-gallery-card[data-bre-theme="${family}"],
 .bre-effort[data-bre-theme="${family}"] {
   --bre-track-dark: ${theme.dark};
   --bre-track-light: ${theme.light};
@@ -90,6 +91,7 @@ export const trackThemeCSS = Object.entries<TrackTheme>(trackThemes).map(([famil
   --bre-track-peak: ${theme.peak};
   --bre-track-accent: ${theme.accent[0]};
 }
+body:not([data-ds-dark-theme]) .bre-gallery-card[data-bre-theme="${family}"],
 body:not([data-ds-dark-theme]) .bre-effort[data-bre-theme="${family}"] {
   --bre-track-accent: ${theme.accent[1]};
 }
