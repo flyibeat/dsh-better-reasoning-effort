@@ -49,6 +49,7 @@ import { PI_AI_NS, PLUGIN_ID, STORE_NS } from '../constants.js'
 import { LocaleRefresh, type LocaleFace } from './LocaleRefresh.tsx'
 import { en, zh, type BreKey } from './locales.ts'
 import { SLIDER_PREF_KEY, sliderEnabled, subscribeSliderEnabled, syncSliderEnabled } from './slider-pref.js'
+import { syncRunnerSetting } from './animation/runners.js'
 import { STYLES } from './styles.ts'
 import { createComposerMenu } from './injection/composer-menu.js'
 import { createConfiguredEfforts } from './injection/configured-efforts.js'
@@ -62,7 +63,11 @@ import { registerSliderToggleSlot } from './injection/slider-toggle-slot.js'
 /** Stable plugin id, matching the cordis.patch.yml row and the bundle id. */
 export const name = PLUGIN_ID
 
-/** Cordis fiber dependencies of the browser half. */
+/**
+ * Cordis 4.2 only understands remote.settings. DSH 0.4/Cordis 4.3 explicitly
+ * normalizes the dotted key to remote:settings (P19). Keep a single dependency
+ * for both: requiring the two spellings would prevent older clients starting.
+ */
 export const inject = ['slots', 'locale', 'connection', 'remote', 'remote.settings']
 
 declare module '@deepseek-ai/dsh-client-ui-slots' {
@@ -225,6 +230,7 @@ export function apply(ctx: ClientContext): void {
   // menu can be open at the same time), and follow other tabs' changes.
   ctx.effect(() => {
     const onStorage = (event: StorageEvent): void => {
+      syncRunnerSetting(event)
       if (event.key === SLIDER_PREF_KEY) syncSliderEnabled(event.newValue !== 'false')
     }
     window.addEventListener('storage', onStorage)

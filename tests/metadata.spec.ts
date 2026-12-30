@@ -23,6 +23,7 @@ const read = (path: string): string => readFileSync(new URL(path, root), 'utf8')
 const ICON_BYTE_LIMIT = 256 * 1024
 
 const manifest = JSON.parse(read('package.json')) as {
+  engines: { dsh: string }
   peerDependencies: Record<string, string>
   icon?: string
   exports?: Record<string, unknown>
@@ -30,9 +31,15 @@ const manifest = JSON.parse(read('package.json')) as {
 }
 
 describe('desktop compatibility', () => {
-  it.each(['0.2.1-rc.2', '0.3.0-rc.1', '0.3.0-rc.2', '0.3.0-rc.4', '0.3.0-rc.5'])('accepts DSH %s on every kernel peer', version => {
+  it('does not claim support for an unverified breaking line', () => {
+    for (const v of ['0.5.0-alpha.1', '0.5.0', '1.0.0']) {
+      expect(satisfies(v, manifest.engines.dsh, { includePrerelease: true })).toBe(false)
+    }
+  })
+  it.each(['0.2.1-rc.2', '0.3.0-rc.1', '0.3.0-rc.2', '0.3.0-rc.4', '0.3.0-rc.5', '0.4.0-rc.1', '0.4.0-rc.2', '0.4.0', '0.4.1'])('accepts DSH %s on every kernel peer', version => {
     // dsh-app-boot checks all DSH peers with prereleases enabled (issue #27).
     const peers = Object.entries(manifest.peerDependencies).filter(([name]) => name.startsWith('@deepseek-ai/dsh-'))
+    expect(satisfies(version, manifest.engines.dsh, { includePrerelease: true })).toBe(true)
     expect(peers.length).toBeGreaterThan(0)
     for (const [name, range] of peers) expect(satisfies(version, range, { includePrerelease: true }), name).toBe(true)
   })
@@ -41,6 +48,7 @@ describe('desktop compatibility', () => {
 describe('plugin display metadata', () => {
   it('declares an icon the published manifest also carries', () => {
     expect(manifest.icon).toBe('./icon.svg')
+    expect(manifest.exports?.['./icon']).toBe(manifest.icon)
     expect(manifest.files).toContain('icon.svg')
   })
 
@@ -52,10 +60,7 @@ describe('plugin display metadata', () => {
   it('keeps both dictionaries non-empty and JSON-parseable', () => {
     for (const language of ['en', 'zh']) {
       const meta = (JSON.parse(read(`locale/${language}.json`)) as { meta?: Record<string, unknown> }).meta
-      // The card title stays the raw package name on every locale: the
-      // dictionaries carry the description only, so the Host's title falls
-      // back to manifest.name (readPluginMeta's fallbackText chain).
-      expect(Object.keys(meta ?? {}).sort()).toEqual(['description'])
+      expect(Object.keys(meta ?? {}).sort()).toEqual(['description', 'title'])
       for (const value of Object.values(meta ?? {})) {
         expect(typeof value).toBe('string')
         expect((value as string).trim()).not.toBe('')

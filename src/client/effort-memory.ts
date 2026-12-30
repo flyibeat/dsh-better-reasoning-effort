@@ -56,7 +56,7 @@ export interface EffortMemoryDeps {
 }
 
 /** localStorage key (same namespace discipline as the slider preference). */
-const EFFORT_MEMORY_KEY = 'dsh-better-reasoning-effort.slider.efforts'
+const EFFORT_MEMORY_KEY = 'dsh-better-reasoning-effort-flyibeat.slider.efforts'
 
 /** Marker guarding against double-wrapping one directory instance (HMR re-apply). */
 const WIRED_MARKER = 'breSelectWired'
@@ -105,6 +105,7 @@ function memoryKey(provider: string, model: string): string {
 function readMemory(): EffortMemory {
   try {
     const raw = window.localStorage.getItem(EFFORT_MEMORY_KEY)
+      ?? window.localStorage.getItem('dsh-better-reasoning-effort.slider.efforts')
     if (raw === null) return {}
     const parsed: unknown = JSON.parse(raw)
     if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) return {}

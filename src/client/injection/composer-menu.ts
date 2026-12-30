@@ -18,6 +18,7 @@ import { flushSync } from 'react-dom'
 import type { ReactNode } from 'react'
 import type { Translate } from '@deepseek-ai/dsh-client-ui-slots'
 import { PLUGIN_ID } from '../../constants.js'
+import { followModelPick } from './follow-model-pick.js'
 import { ComposerSlider } from '../ComposerSlider.js'
 import type { ModelDirectoryLike } from '../types.js'
 import { EffortBoundary, mountReact, unmountReact, type ForeignMount } from './mount.js'
@@ -96,6 +97,12 @@ export function createComposerMenu(deps: ComposerMenuDeps): ComposerMenuInjectio
   // class to the host menu. Keep the pre-injection values so a fiber dispose
   // (or a menu replacement) leaves the official DOM exactly as it was.
   let hostedMenu: HTMLElement | undefined
+  let focusAfterPick: HTMLButtonElement | undefined
+  const resume = (trigger: HTMLButtonElement) => {
+    focusAfterPick = trigger
+    trigger.click()
+  }
+  let follow: ((afterClose?: boolean) => void) | undefined
   let hostClassWasPresent = false
   const hiddenCellDisplays = new Map<HTMLButtonElement, string>()
 
@@ -109,7 +116,8 @@ export function createComposerMenu(deps: ComposerMenuDeps): ComposerMenuInjectio
     hostClassWasPresent = false
   }
 
-  const unmount = (): void => {
+  const unmount = (afterClose = false): void => {
+    if (!afterClose || hostedMenu) follow?.(afterClose)
     restoreOfficialMenu()
     unmountReact(sliderMount)
     sliderMount = undefined
@@ -167,7 +175,10 @@ export function createComposerMenu(deps: ComposerMenuDeps): ComposerMenuInjectio
     }
     if (hostedMenu !== menu) {
       restoreOfficialMenu()
+      follow?.()
       hostedMenu = menu
+      follow = followModelPick(menu, resolved, () =>
+        sliderEnabled() && directory() === resolved && menuOf() === undefined, resume)
       hostClassWasPresent = menu.classList.contains('bre-model-menu-host')
     }
     // The replicated popover body takes the upstream .re-model-menu box.
@@ -197,6 +208,12 @@ export function createComposerMenu(deps: ComposerMenuDeps): ComposerMenuInjectio
       sliderMount.wrapper.style.display = 'none'
     } else {
       sliderMount.wrapper.style.display = ''
+      if (focusAfterPick) {
+        if (document.activeElement === focusAfterPick && focusAfterPick.getAttribute('aria-controls') === menu.id) {
+          sliderMount.wrapper.querySelector<HTMLInputElement>('.bre-effort-input:not(:disabled)')?.focus({ preventScroll: true })
+        }
+        focusAfterPick = undefined
+      }
       const cells = Array.from(menu.children).filter(isReplicatedCell)
       // Returning from a drill-in leaves the official shell's focus on the
       // freshly rendered Model/Effort cell. Hide it only after handing focus
@@ -221,7 +238,7 @@ export function createComposerMenu(deps: ComposerMenuDeps): ComposerMenuInjectio
   const reconcile = (): void => {
     const menu = menuOf()
     if (menu === undefined) {
-      unmount()
+      unmount(true)
       lastDrillIn = undefined
       return
     }
@@ -242,6 +259,7 @@ export function createComposerMenu(deps: ComposerMenuDeps): ComposerMenuInjectio
   }
 
   const dispose = (): void => {
+    focusAfterPick = undefined
     unmount()
     lastDrillIn = undefined
   }

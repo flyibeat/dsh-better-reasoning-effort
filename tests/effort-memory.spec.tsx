@@ -168,9 +168,9 @@ describe('effort memory storage', () => {
     // The same model id under another provider is a DIFFERENT memory slot.
     expect(rememberedEffort('gateway', 'gpt-5.6')).toBeUndefined()
 
-    window.localStorage.setItem('dsh-better-reasoning-effort.slider.efforts', 'not-json')
+    window.localStorage.setItem('dsh-better-reasoning-effort-flyibeat.slider.efforts', 'not-json')
     expect(rememberedEffort('openai', 'gpt-5.6')).toBeUndefined()
-    window.localStorage.setItem('dsh-better-reasoning-effort.slider.efforts', '{"openai/gpt-5.6":42,"": "x"}')
+    window.localStorage.setItem('dsh-better-reasoning-effort-flyibeat.slider.efforts', '{"openai/gpt-5.6":42,"": "x"}')
     expect(rememberedEffort('openai', 'gpt-5.6')).toBeUndefined()
   })
 })

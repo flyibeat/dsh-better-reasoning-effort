@@ -111,7 +111,7 @@ describe('effectiveEffortIndex', () => {
 })
 
 describe('ComposerSlider commit', () => {
-  it('renders the upstream visual skeleton (track, fx canvas, flare, white knob) and rests on medium', async () => {
+  it('renders the upstream visual skeleton (track, fx canvas, flare, runner knob) and rests on medium', async () => {
     const { directory } = fixture()
     const { root, container } = await mount(directory)
     expect(container.querySelector('.bre-effort-track')).not.toBeNull()
@@ -119,6 +119,7 @@ describe('ComposerSlider commit', () => {
     expect(container.querySelector('.bre-effort-flare')).not.toBeNull()
     const knob = container.querySelector<HTMLElement>('.bre-effort-knob')
     expect(knob).not.toBeNull()
+    expect(container.querySelector('.bre-effort')?.getAttribute('data-bre-runner')).toBe('qwen')
     const range = container.querySelector<HTMLInputElement>('input[type="range"]')!
     // The rest position lands in the mount-sync effect (passive effects flush
     // asynchronously); wait for it before checking the rest state.
@@ -252,5 +253,41 @@ describe('ComposerSlider commit', () => {
     await vi.waitFor(() => expect(rowEffort.textContent).toBe('High'))
     await vi.waitFor(() => expect(selectSpy).toHaveBeenCalled())
     root.unmount()
+  })
+})
+
+describe('animation and selection stay independent', () => {
+  it('returns keyboard focus to the input after settling a pick', async () => {
+    const { directory } = fixture()
+    const { root, container } = await mount(directory)
+    try {
+      const range = container.querySelector<HTMLInputElement>('input[type=range]')!
+      range.focus(); pressKey(range, 'ArrowRight')
+      await vi.waitFor(() => { expect(range.value).toBe('3'); expect(document.activeElement).toBe(range) })
+    } finally { root.unmount() }
+  })
+  it.each(['release', 'cancel', 'switch'])('submits once on release and never retargets a drag: %s', async action => {
+    const { directory, selectSpy, update } = fixture()
+    const { root, container } = await mount(directory)
+    try {
+      const range = container.querySelector<HTMLInputElement>('input[type=range]')!
+      vi.spyOn(range.parentElement!, 'getBoundingClientRect').mockReturnValue({ left: 0, width: 200 } as DOMRect)
+      const send = (type: string, x: number) => {
+        const event = new MouseEvent(type, { clientX: x, button: 0, bubbles: true, cancelable: true })
+        Object.defineProperty(event, 'pointerId', { value: 17 })
+        range.dispatchEvent(event)
+      }
+      send('pointerdown', 30); send('pointermove', 146)
+      await vi.waitFor(() => expect(range.value).toBe('3'))
+      expect(range.parentElement?.style.getPropertyValue('--bre-progress')).toBe('73%')
+      expect(selectSpy).not.toHaveBeenCalled()
+      if (action === 'switch') update({ ...directory.store.getSnapshot(), current: { provider: 'another', model: 'unrelated' } })
+      if (action === 'cancel') send('pointercancel', 146)
+      send('pointerup', 194)
+      if (action === 'release') {
+        expect(selectSpy).toHaveBeenCalledOnce()
+        expect(selectSpy).toHaveBeenCalledWith({ provider: 'aliyun', model: 'qwen-max', reasoningEffort: 'max' })
+      } else expect(selectSpy).not.toHaveBeenCalled()
+    } finally { root.unmount() }
   })
 })

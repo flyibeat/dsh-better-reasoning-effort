@@ -10,10 +10,10 @@
  */
 
 /** localStorage key (own namespace; the upstream plugin's keys stay untouched). */
-export const SLIDER_PREF_KEY = 'dsh-better-reasoning-effort.slider.enabled'
+export const SLIDER_PREF_KEY = 'dsh-better-reasoning-effort-flyibeat.slider.enabled'
 
 /** Upstream plugin keys, consulted as a one-time migration fallback. */
-const UPSTREAM_KEYS = ['dsh-reasoning-effort.enabled', '@dsh-external/dsh-reasoning-effort.enabled']
+const UPSTREAM_KEYS = ['dsh-better-reasoning-effort.slider.enabled', 'dsh-reasoning-effort.enabled', '@dsh-external/dsh-reasoning-effort.enabled']
 
 let enabled = read()
 

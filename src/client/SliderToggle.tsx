@@ -6,13 +6,11 @@
  * add-custom-provider actions. Mounted through the official
  * 'settings.models.footer' slot.
  *
- * The big-fish slider setting is deliberately gone: that feature was not
- * carried into this integration.
- *
  * @module dsh-better-reasoning-effort/client/SliderToggle
  */
 import { createElement, useSyncExternalStore } from 'react'
 import type { ReactNode } from 'react'
+import { RunnerSettings } from './animation/RunnerSettings.js'
 import { setSliderEnabled, sliderEnabled, subscribeSliderEnabled } from './slider-pref.js'
 
 export interface SliderToggleProps {
@@ -45,5 +43,6 @@ export function SliderToggle(props: SliderToggleProps): ReactNode {
         }, createElement('span', { className: 'bre-slider-setting-switch-knob', 'aria-hidden': true })),
       ),
     ),
+    enabled ? createElement(RunnerSettings, { t }) : null,
   )
 }

@@ -289,7 +289,7 @@ describe('apply() autofill', () => {
 })
 
 describe('apply() probe route', () => {
-  const PROBE_PATH = '/dsh-better-reasoning-effort/raw-models'
+  const PROBE_PATH = '/dsh-better-reasoning-effort-flyibeat/raw-models'
 
   function fakeRes(): { res: unknown; out: () => { status: number; body: Record<string, unknown> } } {
     let status = 0
@@ -526,7 +526,7 @@ describe('apply() probe route', () => {
     const fetchMock = vi.fn()
     vi.stubGlobal('fetch', fetchMock)
     const { res, out } = fakeRes()
-    await handler(fakeReq({ headers: { host: '10.0.0.5:3080', 'sec-fetch-site': 'cross-site' } }), res)
+    await handler(fakeReq({ headers: { host: '192.0.2.5:3080', 'sec-fetch-site': 'cross-site' } }), res)
     expect(out().status).toBe(403)
     expect(fetchMock).not.toHaveBeenCalled()
     vi.unstubAllGlobals()
@@ -551,7 +551,7 @@ describe('apply() probe route', () => {
     vi.unstubAllGlobals()
   })
 
-  it('admits an IP-literal LAN Host with no browser trust signal (core parity)', async () => {
+  it('admits an IP-literal Host with no browser trust signal (core parity)', async () => {
     // Core parity: a deployment serving on 0.0.0.0 trusts its derived LAN IP
     // literals; a browser cannot produce an IP Host via DNS rebinding, so the
     // fence admits it and the request fails later on the missing route.
@@ -564,7 +564,7 @@ describe('apply() probe route', () => {
     vi.stubGlobal('fetch', fetchMock)
     const { res, out } = fakeRes()
     await handler(fakeReq({
-      headers: { host: '10.0.0.5:3080' },
+      headers: { host: '192.0.2.5:3080' },
       url: '?route=missing',
     }), res)
     expect(out().status).toBe(400)
@@ -627,14 +627,14 @@ describe('apply() probe route', () => {
     // The fence passes it; the request then fails on the missing route,
     // which proves the rejection above is the fence and not the route table.
     await handler(fakeReq({
-      headers: { host: '10.0.0.5:3080', 'sec-fetch-site': 'same-origin' },
+      headers: { host: '192.0.2.5:3080', 'sec-fetch-site': 'same-origin' },
       url: '?route=missing',
     }), res)
     expect(out().status).toBe(400)
     expect(String(out().body['error'])).toContain('no llm-pi-ai provider route')
   })
 
-  it('admits a same-site browser caller on an IP-literal LAN Host', async () => {
+  it('admits a same-site browser caller on an IP-literal Host', async () => {
     // Same-site (sibling-port) tabs are legitimate GUI deployments too.
     const settings = fakeSettings({})
     const { ctx, routes } = fakeHost(settings)
@@ -643,7 +643,7 @@ describe('apply() probe route', () => {
     const handler = routes.get(PROBE_PATH)!
     const { res, out } = fakeRes()
     await handler(fakeReq({
-      headers: { host: '10.0.0.5:3080', 'sec-fetch-site': 'same-site' },
+      headers: { host: '192.0.2.5:3080', 'sec-fetch-site': 'same-site' },
       url: '?route=missing',
     }), res)
     expect(out().status).toBe(400)
@@ -700,7 +700,7 @@ describe('apply() probe route', () => {
   })
 
   it('never echoes baseURL credentials in failure responses', async () => {
-    const settings = fakeSettings({ aliyun: { api: 'openai-completions', baseURL: 'https://user:sekrit@gw.example.com/v1', models: [] } })
+    const settings = fakeSettings({ aliyun: { api: 'openai-completions', baseURL: 'https://user:sekrit@[2001:db8::5]/v1', models: [] } })
     const { ctx, routes } = fakeHost(settings)
     const { apply } = await import('../src/index.js')
     apply(ctx)
@@ -713,7 +713,7 @@ describe('apply() probe route', () => {
     const text = JSON.stringify(reply.body)
     expect(text).not.toContain('sekrit')
     expect(text).not.toContain('user:')
-    expect(text).toContain('gw.example.com')
+    expect(text).toContain('2001:db8::5')
     vi.unstubAllGlobals()
   })
 
@@ -942,7 +942,7 @@ describe('apply() default-guard', () => {
 })
 
 describe('apply() guard report on the headers status route', () => {
-  const HEADERS_PATH = '/dsh-better-reasoning-effort/headers-config'
+  const HEADERS_PATH = '/dsh-better-reasoning-effort-flyibeat/headers-config'
   const PROVIDERS = {
     suiyue: {
       api: 'openai-completions',

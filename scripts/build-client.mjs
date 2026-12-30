@@ -22,6 +22,8 @@ await build({
   bundle: true,
   format: 'cjs',
   platform: 'browser',
+  // DSH serves one browser module; no external sprite URL or extra server route.
+  loader: { '.png': 'dataurl' },
   jsx: 'automatic',
   jsxImportSource: 'react',
   target: 'es2020',

@@ -1,29 +1,17 @@
-# DSH Better Reasoning Effort
+# DSH Better Reasoning Effort · Flyibeat edition
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/banner-dark.svg">
-    <img src="docs/banner.svg" alt="DSH Better Reasoning Effort" width="720">
-  </picture>
-</p>
+## 首先感谢 · Credits
 
-[![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![npm version](https://img.shields.io/npm/v/dsh-better-reasoning-effort)](https://www.npmjs.com/package/dsh-better-reasoning-effort)
-[![npm downloads](https://img.shields.io/npm/dw/dsh-better-reasoning-effort)](https://www.npmjs.com/package/dsh-better-reasoning-effort)
-![DeepSeek Harness](https://img.shields.io/badge/DeepSeek%20Harness-plugin-4d6bfe)
-[![Awesome DSH Plugin](https://awesome-dsh-plugin.com/badge.svg)](https://awesome-dsh-plugin.com)
+- [HaoyueQin/dsh-better-reasoning-effort](https://github.com/HaoyueQin/dsh-better-reasoning-effort/tree/v0.5.6) ([MIT](LICENSE)) — this is a direct fork. The single model/effort menu, per-session effort memory, third-party model adaptation and request compatibility come from this project.
+- [HanaAyane/dsh-reasoning-effort](https://github.com/HanaAyane/dsh-reasoning-effort/tree/v1.0.2) ([MIT](LICENSE-HanaAyane)) — runner sprites, model matching, 16-frame running cycles, themed tracks, trails, particles and winter snow are ported from this project. Thanks also to [xihucuyudaichi](https://github.com/HanaAyane/dsh-reasoning-effort/pull/9) for the initial multi-model sprite contribution.
 
-**English** | [中文](README.zh.md)
+**English** · [中文](README.zh.md)
 
-Reasoning levels **and input types** for **third-party models** in DeepSeek Harness, entered into the official Models-page controls in one click from a built-in model knowledge base — plus a quick reasoning-effort slider inside the official composer model menu (adapted from [HanaAyane's dsh-reasoning-effort](https://github.com/HanaAyane/dsh-reasoning-effort), see [Acknowledgements](#acknowledgements)).
+## Personal edition
 
-<p align="center">
-  <img src="docs/demo.svg" alt="demo" width="640">
-</p>
+Open the composer model menu and drag the track, or press the arrow keys, Home or End. The model row follows the preview. Release to submit; a refused selection rolls back. The native model list and search remain available. On supported hosts, a confirmed switch to a model with multiple effort levels returns to the slider without another click. Dismissing the menu, a failed switch or an ineligible model does not reopen it.
 
-<p align="center">
-  <img src="assets/models-page-effort-editor.png" alt="A model row on the official Models page after Auto-adapt: the official Reasoning levels rows carry off, low, high and xhigh, Image is ticked under Input types, and the plugin's block reports what was entered" width="620">
-</p>
+In **Settings → Models → Reasoning effort slider**, follow the model, pin a character or choose the plain slider. Pick a default DeepSeek outfit and adjust the size (50%–125%). The local preview never sends a model request. System reduced motion keeps the sprite still. No changes to model capabilities or effort levels are required for the animation.
 
 ## Why
 
@@ -46,43 +34,11 @@ The `llm-pi-ai` adapter takes per-model `reasoningEfforts` and `input` declarati
 
 The auto-adapt knowledge base carries **108 curated entries across 15 vendors** (DeepSeek, OpenAI, Anthropic Claude, Gemini, Grok, Qwen, GLM, Kimi, Mistral, MiniMax, MiMo, Doubao, Hunyuan, Step, ERNIE — re-verified against official docs 2026-08/09 and again 2026-12-26, including vision-capable variants and no-effort-control families). The full table — match patterns, level → wire-spelling ladders, defaults, modalities, reference capacities — lives in **[docs/supported-models.md](docs/supported-models.md)** (generated from [`src/knowledge.ts`](src/knowledge.ts), the authoritative source). Unlisted models are left unchanged by automatic fill; Auto-adapt still offers them a low-confidence ladder inferred from the route's protocol (`off` / `low` / `medium` / `high`; `low` / `medium` / `high` when even the protocol is unknown), to be checked before it is saved.
 
-## Install
+## Install the personal build
 
-Requires DeepSeek Harness **`0.1.5-alpha.1` or later** on a [supported release line](docs/compatibility-notes.md), including the desktop `0.3.0` RC line. For the `0.1.2-rc` / `0.1.3-alpha` lines, use plugin `0.3.7`.
+Install the locally built `.tgz` in the DSH plugin manager. The package id is `dsh-better-reasoning-effort-flyibeat`, distinct from both originals. Keep both originals disabled to avoid multiple menu controls and request hooks. This is not the upstream npm release.
 
-From npm, under the dsh web profile:
-
-```bash
-dsh plugin --profile web add dsh-better-reasoning-effort
-```
-
-DSH bundles pnpm 11.7.0, whose default `minimum-release-age` is 24 hours: an install started within a day of a release resolves to the newest version old enough and installs that one, while the plugin manager may still display the newer release. Name the version to install it without waiting — pnpm accepts a named version and records it as an exemption:
-
-```bash
-dsh plugin --profile web add dsh-better-reasoning-effort@0.5.2
-```
-
-The release page also carries the packed tarball, which skips both the registry and the release-age wait. It is prebuilt, so pnpm executes nothing and asks for no build approval. The URL names one version, so an update replaces it:
-
-```bash
-dsh plugin --profile web add \
-  https://github.com/HaoyueQin/dsh-better-reasoning-effort/releases/download/v<version>/dsh-better-reasoning-effort-<version>.tgz
-```
-
-From GitHub source, for development and review rather than normal installs. pnpm runs the `prepare` hook to build `lib/`, and allows that only once an `allowBuilds` entry exists. The installer prints the exact key, which names the resolved commit: add it to the profile's `pnpm-workspace.yaml` and repeat the add. A new commit changes that key, so every release needs re-approval, and the commit-free key form needs a newer pnpm than the bundled 11.7.0:
-
-```bash
-dsh plugin --profile web add github:HaoyueQin/dsh-better-reasoning-effort
-```
-
-Or link a local checkout for development:
-
-```bash
-npm install && npm run build
-dsh plugin --profile web add link:D:/Project/dsh-better-reasoning-effort
-```
-
-Restart `dsh web` and hard-refresh the browser.
+Existing compatibility ranges are preserved and `>=0.4.0-rc.1 <0.5.0-0` is added. This is not a guarantee for future releases. Back up model settings before changing builds: the original autofill behavior is retained, and disabling a plugin does not undo saved declarations.
 
 ## Usage
 
@@ -102,8 +58,8 @@ Optional on the plugin's profile row (values shown are the defaults):
 
 ```yaml
 - insert:
-    - id: dsh-better-reasoning-effort
-      name: dsh-better-reasoning-effort
+    - id: dsh-better-reasoning-effort-flyibeat
+      name: dsh-better-reasoning-effort-flyibeat
       config:
         autofill: true          # auto-fill undeclared models at boot
         modalityAutofill: true  # whether the boot fill also covers modalities
@@ -148,7 +104,7 @@ npm test            # vitest: knowledge / inference / autofill / DOM injection /
 npm run build       # lib/*.js + lib/client.js (module-loader bundle)
 ```
 
-The lockfile targets `0.3.0-rc.2`. The `0.3.0-rc.1`, `rc.2` and `rc.4` package sets passed type checking, the test suite and the build; an isolated `rc.4` and an isolated `rc.5` web profile also passed a live check. See [compatibility notes](docs/compatibility-notes.md) for details.
+The lockfile retains the upstream `0.3.0-rc.2` development baseline. Use `npm ci --ignore-scripts`, `npm run typecheck`, `npm test`, `npm run build` and `npm pack --ignore-scripts`. [Earlier compatibility results](docs/compatibility-notes.md) are upstream history, not tests of this edition.
 
 ## Known limitations
 
@@ -161,24 +117,12 @@ The lockfile targets `0.3.0-rc.2`. The `0.3.0-rc.1`, `rc.2` and `rc.4` package s
 - Name-heuristic modality advice (vision-flavored ids) is deliberately low-confidence and labeled as such.
 - Self-hosted relays: auto-fill pins `supportsDeveloperRole: false` on routes no official host claims (some upstreams reject the `developer` role); explicit values are never overwritten.
 - Forced-thinking models (ladders without `off`, e.g. GLM-5.3): effort-less calls map to the vendor default instead of sending `thinking: disabled` — set `defaultGuard: false` to restore raw behavior. A route-level `reasoning` default covers the same calls without the guard: the adapter resolves `options.reasoningEffort ?? profile.reasoning`, so a route that names one never reaches the off-equivalent (and the guard steps aside for it).
-- The guard's activity is reported inside the request-header section (`N` effort-less calls rewritten, and the model of the most recent one), so an installed-but-idle fallback is distinguishable from one that is working; the same report is served at `/dsh-better-reasoning-effort/headers-config`.
+- The guard's activity is reported inside the request-header section (`N` effort-less calls rewritten, and the model of the most recent one), so an installed-but-idle fallback is distinguishable from one that is working; the same report is served at `/dsh-better-reasoning-effort-flyibeat/headers-config`.
 - **Credentials inside `headers` are not redacted on disk**: the read-only view masks them, but the settings document still holds them in clear text — treat it like an API key.
 - **The request-header section's edit-state detection reads an unofficial signal** (the official row exposes no data attribute for its editor state); if an official build renames that class root, the section stops appearing — never breaking the page.
 - **Only one `user-agent` rewrite should be active**: sibling header plugins land on the same layer; the plugin detects and reports known ones, but the last writer on the wire wins.
 - The request-layer takeover relies on the official adapter creating a fresh SDK client per request — guarded by an end-to-end test that fails loudly if that changes.
 
-## Acknowledgements
-
-The composer slider is **adapted from [dsh-reasoning-effort](https://github.com/HanaAyane/dsh-reasoning-effort) by [HanaAyane](https://github.com/HanaAyane)** (MIT) — thank you for the original work and the codex-style effort control idea. This integration keeps the upstream session-selection contract and slider interaction, with deliberate changes: a white round thumb only (no chibi-runner knob), the official model seat never replaced, and placement on the `0.1.5-alpha`+ line as a reduced re-implementation over the harness wire contract. If you used the upstream plugin, remove it to avoid two effort controls on the same seat:
-
-```bash
-dsh plugin --profile web remove dsh-reasoning-effort
-```
-
-## Activity
-
-[![HaoyueQin/dsh-better-reasoning-effort GitStock K-Line Chart](https://gitstock.org/HaoyueQin/dsh-better-reasoning-effort/stock.svg)](https://gitstock.org/HaoyueQin/dsh-better-reasoning-effort/stock.svg)
-
 ## License
 
-MIT
+[HaoyueQin — MIT](LICENSE) and [HanaAyane — MIT](LICENSE-HanaAyane) are both included.
