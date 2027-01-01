@@ -1,8 +1,7 @@
 # Dependencies
 node_modules/
 
-# Build output
-lib/
+# Build output is tracked on this fork so the GitHub branch is directly usable.
 
 # Packed release artifacts
 *.tgz

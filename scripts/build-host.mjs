@@ -11,6 +11,8 @@ await build({
   platform: 'node',
   target: 'es2022',
   sourcemap: true,
+  // The sources are in the repo; omitting embedded copies keeps the tracked maps small.
+  sourcesContent: false,
   external: ['@deepseek-ai/*'],
   outfile: 'lib/index.js',
 })

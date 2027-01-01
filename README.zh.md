@@ -36,7 +36,7 @@
 
 ## 安装
 
-包名 `dsh-better-reasoning-effort-flyibeat`，与原包分开。保持两款原插件禁用，勿让多个滑块或请求改写器同时运行。用 DSH 插件管理器添加本地构建的 `.tgz`。本 Fork 并非上游 npm 发布版。
+本分支在 Git 中跟踪构建后的 `lib/`，干净检出即包含 host 与浏览器代码。包名 `dsh-better-reasoning-effort-flyibeat`，与原包分开。保持两款原插件禁用，勿让多个滑块或请求改写器同时运行。用 DSH 插件管理器添加本地构建的 `.tgz`。本 Fork 并非上游 npm 发布版。
 
 保留原包的兼容范围，新增 `>=0.4.0-rc.1 <0.5.0-0`。版本声明不代表未来版本均已实测；无需为本版额外申请 0.4.0-rc.2 豁免。更新或回退前先备份模型设置。启用本版仍会按下文说明运行原有自动填充等功能，禁用不会撤销已保存的模型声明。
 
@@ -103,7 +103,7 @@ npm test            # vitest：知识库 / 推断 / 自动填充 / DOM 注入 / 
 npm run build       # lib/*.js + lib/client.js（module-loader bundle）
 ```
 
-锁文件保留上游的 `0.3.0-rc.2` 开发基线。使用 `npm ci --ignore-scripts` 安装开发依赖；运行 `npm run typecheck`、`npm test`、`npm run build`，再用 `npm pack --ignore-scripts` 生成安装包。原项目早期各版本的结果见[上游兼容记录](docs/compatibility-notes.md)，不代表本分支实测。
+锁文件保留上游的 `0.3.0-rc.2` 开发基线。干净检出后，`npm ci` 会安装依赖并执行构建；也可使用 `npm ci --ignore-scripts`，再运行 `npm run typecheck`、`npm test`、`npm run build`，最后用 `npm pack --ignore-scripts` 生成安装包。本分支跟踪生成的 `lib/`；修改源码后请重新构建并提交它，保持 GitHub 分支可直接使用。原项目早期各版本的结果见[上游兼容记录](docs/compatibility-notes.md)，不代表本分支实测。
 
 ## 已知限制
 

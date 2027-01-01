@@ -28,6 +28,8 @@ await build({
   jsxImportSource: 'react',
   target: 'es2020',
   sourcemap: true,
+  // The sources are in the repo; omitting embedded copies keeps the tracked maps small.
+  sourcesContent: false,
   minify: true,
   external: ['react', 'react/jsx-runtime', 'react-dom', 'react-dom/client'],
   outfile: 'lib/client.js',

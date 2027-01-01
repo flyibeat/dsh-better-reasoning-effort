@@ -36,7 +36,7 @@ The auto-adapt knowledge base carries **108 curated entries across 15 vendors** 
 
 ## Install
 
-Install the locally built `.tgz` in the DSH plugin manager. The package id is `dsh-better-reasoning-effort-flyibeat`, distinct from both originals. Keep both originals disabled to avoid multiple menu controls and request hooks. This is not the upstream npm release.
+This fork tracks the built `lib/` bundles in Git, so a clean checkout already contains the host and browser code. Install the locally built `.tgz` in the DSH plugin manager. The package id is `dsh-better-reasoning-effort-flyibeat`, distinct from both originals. Keep both originals disabled to avoid multiple menu controls and request hooks. This is not the upstream npm release.
 
 Existing compatibility ranges are preserved and `>=0.4.0-rc.1 <0.5.0-0` is added. This is not a guarantee for future releases. Back up model settings before changing builds: the original autofill behavior is retained, and disabling a plugin does not undo saved declarations.
 
@@ -104,7 +104,7 @@ npm test            # vitest: knowledge / inference / autofill / DOM injection /
 npm run build       # lib/*.js + lib/client.js (module-loader bundle)
 ```
 
-The lockfile retains the upstream `0.3.0-rc.2` development baseline. Use `npm ci --ignore-scripts`, `npm run typecheck`, `npm test`, `npm run build` and `npm pack --ignore-scripts`. [Earlier compatibility results](docs/compatibility-notes.md) are upstream history, not tests of this edition.
+The lockfile retains the upstream `0.3.0-rc.2` development baseline. From a clean checkout, `npm ci` installs dependencies and runs the build. Alternatively use `npm ci --ignore-scripts`, `npm run typecheck`, `npm test`, `npm run build` and `npm pack --ignore-scripts`. The generated `lib/` is tracked on this branch; commit it after changing source so the GitHub branch stays usable. [Earlier compatibility results](docs/compatibility-notes.md) are upstream history, not tests of this edition.
 
 ## Known limitations
 
